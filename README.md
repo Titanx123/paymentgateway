@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Payment Gateway UI (Next.js + TypeScript + Zustand)
 
-## Getting Started
+This project implements a payment gateway simulator in Next.js App Router with TypeScript and Zustand state management.
 
-First, run the development server:
+## Features
+
+- Real-time validated payment form (cardholder, card number, expiry, CVV, amount, currency)
+- Card number formatting + card type detection (Visa, Mastercard, Amex)
+- Live card preview
+- Full payment lifecycle: `Idle` -> `Processing` -> `Success` / `Failed` / `Timeout`
+- Mock gateway route at `app/api/pay/route.ts` with randomized outcomes
+- Frontend timeout cancellation with `AbortController` at 6 seconds
+- Retry flow with max 3 attempts using the same `transactionId` (idempotent retries)
+- LocalStorage-backed transaction history with details view
+- Responsive layout for mobile and desktop with accessible form labels and error associations
+
+## Tech Choices
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript (strict, no `any`)
+- **Global state:** Zustand (lightweight store, simple API, ideal for this scoped flow)
+
+## Folder Structure
+
+- `app/` - App Router pages and API route
+- `components/` - UI components by responsibility
+- `hooks/` - reusable form logic
+- `store/` - Zustand payment state
+- `utils/` - formatting, validation, API client, storage helpers
+- `types/` - shared TypeScript types/interfaces
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Assumptions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Supported cards: Visa, Mastercard, Amex only.
+- Gateway timeout simulation returns after 8 seconds on timeout path; frontend cancels at 6 seconds.
+- Retry limit applies per transaction and uses one `transactionId` for all attempts.
 
-## Learn More
+## What I Would Improve With More Time
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Add unit tests for validation and retry/idempotency behavior.
+- Add integration tests for API outcome distribution and timeout handling.
+- Improve card preview visuals and micro-interactions.
+- Add stronger numeric input handling and localization-aware amount formatting.
