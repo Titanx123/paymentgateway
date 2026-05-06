@@ -38,6 +38,41 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Screenshots
+
+Add screenshots under `public/screenshots/` and keep the following names so links work:
+
+- `payment-form-desktop.png`
+- `processing-state.png`
+- `success-state.png`
+- `failed-timeout-retry.png`
+- `transaction-history.png`
+- `mobile-view-375px.png`
+
+### Payment Form (Desktop)
+
+![Payment form desktop](public/screenshots/payment-form-desktop.png)
+
+### Processing State
+
+![Processing state](public/screenshots/processing-state.png)
+
+### Success State
+
+![Success state](public/screenshots/success-state.png)
+
+### Failed/Timeout + Retry
+
+![Failed timeout retry](public/screenshots/failed-timeout-retry.png)
+
+### Transaction History + Details
+
+![Transaction history](public/screenshots/transaction-history.png)
+
+### Mobile View (375px)
+
+![Mobile view](public/screenshots/mobile-view-375px.png)
+
 ## Assumptions
 
 - Supported cards: Visa, Mastercard, Amex only.
